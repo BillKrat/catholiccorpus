@@ -301,7 +301,7 @@ def main() -> int:
         print(f"  {status} {k:30s} {v['got']:3d}/{v['expected']:3d}")
     print(f"\nTotal: {total_got}/{total_exp}")
 
-    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     return 0 if total_got >= total_exp * 0.6 else 1
 
 

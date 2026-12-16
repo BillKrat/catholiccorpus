@@ -293,7 +293,7 @@ def main() -> int:
     print(f"\nTotal: {total}/{len(results)} successful")
 
     (BASE_DIR / "download_results.json").write_text(
-        json.dumps(results, indent=2) + "\n"
+        json.dumps(results, indent=2) + "\n", encoding="utf-8"
     )
     return 0 if total == len(results) else 1
 

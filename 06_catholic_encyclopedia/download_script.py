@@ -98,7 +98,7 @@ def main() -> int:
         "total_pdfs": len(actual_files),
         "total_bytes": total_size,
     }
-    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
 
     return 0 if len(actual_files) >= 10 else 1
 

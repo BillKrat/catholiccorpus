@@ -140,7 +140,7 @@ def main():
     manifest["totals"]["total_human"] = human_bytes(manifest["totals"]["total_bytes"])
 
     out_json = ROOT / "master_manifest.json"
-    out_json.write_text(json.dumps(manifest, indent=2))
+    out_json.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"\nWrote {out_json}")
 
     # Render SUMMARY.md
@@ -176,7 +176,7 @@ def main():
         md.append("")
 
     out_md = ROOT / "SUMMARY.md"
-    out_md.write_text("\n".join(md))
+    out_md.write_text("\n".join(md), encoding="utf-8")
     print(f"Wrote {out_md}")
 
 

@@ -166,7 +166,7 @@ def write_sidecar(dest: Path, url: str, copyright_holder: str, note: str) -> Non
         ),
         "note": note,
         "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    }, indent=2))
+    }, indent=2), encoding="utf-8")
 
 
 def fetch_items(out: Path, items, copyright_holder: str, note: str,

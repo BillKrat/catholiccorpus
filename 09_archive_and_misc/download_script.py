@@ -167,7 +167,7 @@ def main() -> int:
         print(f"  {status} {k:35s} {v['got']:3d} files")
     print(f"\nTotal files: {total}")
 
-    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     return 0 if total > 8 else 1
 
 

@@ -53,7 +53,8 @@ def get_aquinas_note(out: Path) -> int:
     (out / "ALREADY_DOWNLOADED.md").write_text(
         "# Aquinas Opera Omnia\n\n"
         "Already downloaded in Task 1 at `../01_git_repos/AquinasOperaOmnia/`\n"
-        "(~373 MB, complete Latin-English Opera Omnia).\n"
+        "(~373 MB, complete Latin-English Opera Omnia).\n",
+        encoding="utf-8",
     )
     return 1
 
@@ -148,7 +149,7 @@ def main() -> int:
         print(f"  {k:25s} {v['got']:3d}/{v['expected']:3d}")
     print(f"\nTotal: {total_got}/{total_exp}")
 
-    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (BASE_DIR / "download_results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     return 0 if total_got >= total_exp * 0.5 else 1
 
 

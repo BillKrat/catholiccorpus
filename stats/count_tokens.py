@@ -45,7 +45,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
-        logging.FileHandler(SCRIPT_DIR / "tokenize.log"),
+        logging.FileHandler(SCRIPT_DIR / "tokenize.log", encoding="utf-8"),
         logging.StreamHandler(),
     ],
 )
@@ -151,13 +151,13 @@ def count_tokens_in_file(path: Path, tokenizer) -> int:
 def load_state() -> dict:
     """Load resume state."""
     if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text())
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
     return {}
 
 
 def save_state(state: dict):
     """Save resume state."""
-    STATE_FILE.write_text(json.dumps(state))
+    STATE_FILE.write_text(json.dumps(state), encoding="utf-8")
 
 
 def main():
@@ -238,7 +238,7 @@ def main():
     elapsed = time.time() - start
 
     # Write JSON output
-    OUTPUT_JSON.write_text(json.dumps(results, indent=2))
+    OUTPUT_JSON.write_text(json.dumps(results, indent=2), encoding="utf-8")
     log.info("")
     log.info("Wrote %s", OUTPUT_JSON)
 
@@ -272,7 +272,7 @@ def main():
     md.append("")
     md.append(f"\nComputation time: {elapsed/60:.1f} minutes")
 
-    OUTPUT_MD.write_text("\n".join(md))
+    OUTPUT_MD.write_text("\n".join(md), encoding="utf-8")
     log.info("Wrote %s", OUTPUT_MD)
     log.info("")
     log.info("TOTAL: %s tokens", f"{results['totals']['tokens']:,}")

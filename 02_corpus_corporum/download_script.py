@@ -95,7 +95,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s [%(levelname)s] %(message)s',
     handlers=[
-        logging.FileHandler(OUTPUT_DIR / 'download.log'),
+        logging.FileHandler(OUTPUT_DIR / 'download.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -120,14 +120,14 @@ STATE_FILE = OUTPUT_DIR / ".download_state.json"
 def load_state():
     """Load download state for resume capability."""
     if STATE_FILE.exists():
-        with open(STATE_FILE, 'r') as f:
+        with open(STATE_FILE, 'r', encoding='utf-8') as f:
             return json.load(f)
     return {"downloaded": [], "failed": [], "last_collection": None, "last_path": None}
 
 
 def save_state(state):
     """Save download state."""
-    with open(STATE_FILE, 'w') as f:
+    with open(STATE_FILE, 'w', encoding='utf-8') as f:
         json.dump(state, f, indent=2)
 
 

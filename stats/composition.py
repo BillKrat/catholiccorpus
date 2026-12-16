@@ -122,13 +122,13 @@ def main():
         print("Error: master_manifest.json not found. Run build_manifest.py first.")
         return
 
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 
     # Load token counts if available
     tokens_available = False
     token_data = {}
     if TOKEN_COUNTS.exists():
-        tc = json.loads(TOKEN_COUNTS.read_text())
+        tc = json.loads(TOKEN_COUNTS.read_text(encoding="utf-8"))
         token_data = tc.get("by_collection", {})
         tokens_available = True
 
@@ -227,7 +227,7 @@ def main():
     md.append(f"| Other formats | {other_count:,} | {other_count/total_content*100:.1f}% |")
     md.append("")
 
-    OUTPUT.write_text("\n".join(md))
+    OUTPUT.write_text("\n".join(md), encoding="utf-8")
     print(f"Wrote {OUTPUT}")
 
 

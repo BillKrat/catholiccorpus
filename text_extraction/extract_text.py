@@ -43,7 +43,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
-        logging.FileHandler(TASK_DIR / "extract_text.log"),
+        logging.FileHandler(TASK_DIR / "extract_text.log", encoding="utf-8"),
         logging.StreamHandler(),
     ],
 )
@@ -336,7 +336,7 @@ def main():
         "elapsed_seconds": round(elapsed, 1),
     }
     (OUTPUT_DIR / "_extraction_summary.json").write_text(
-        json.dumps(summary, indent=2)
+        json.dumps(summary, indent=2), encoding="utf-8"
     )
     log.info("Wrote %s", OUTPUT_DIR / "_extraction_summary.json")
 
