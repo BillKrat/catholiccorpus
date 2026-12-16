@@ -1,0 +1,14 @@
+# Python 3.8 or newer. Install everything with:  python -m pip install -r requirements.txt
+# Tested with the versions noted on each line (Python 3.14, Windows 11).
+
+# Download scripts (01 to 17) and archive_helpers.py
+requests      # 2.34
+lxml          # 6.2  (also used by text extraction)
+
+# Text extraction (text_extraction/extract_text.py)
+beautifulsoup4  # 4.15
+ebooklib        # 0.21
+pdfplumber      # 0.11
+
+# Token statistics (stats/count_tokens.py)
+tiktoken      # 0.14

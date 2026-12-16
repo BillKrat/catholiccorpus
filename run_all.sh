@@ -3,6 +3,9 @@
 # Usage: bash run_all.sh
 set -u
 
+# Interpreter: PYTHON=/path/to/python bash run_all.sh (default python3)
+PYTHON="${PYTHON:-python3}"
+
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 
@@ -29,12 +32,12 @@ for dir in "${TASKS[@]}"; do
   echo
   echo "▶ $dir"
   logfile="logs/${dir}.log"
-  (cd "$dir" && python3 download_script.py) 2>&1 | tee "$logfile"
+  (cd "$dir" && "$PYTHON" download_script.py) 2>&1 | tee "$logfile"
   echo "  → log: $logfile"
 done
 
 echo
 echo "=========================================================="
 echo "Task 6 (Catholic Encyclopedia) is ~3 hours — run it separately:"
-echo "  cd 06_catholic_encyclopedia && nohup python3 download_script.py > crawl.log 2>&1 &"
+echo "  cd 06_catholic_encyclopedia && nohup \"$PYTHON\" download_script.py > crawl.log 2>&1 &"
 echo "=========================================================="
