@@ -61,7 +61,7 @@ def main():
 
         if not dry_run:
             target_dir.mkdir(exist_ok=True)
-            f.rename(target)
+            f.replace(target)
         moved += 1
 
     print(f"\n{'Would move' if dry_run else 'Moved'}: {moved} files into {len(by_folder)} subfolders:")

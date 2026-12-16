@@ -140,7 +140,7 @@ def download(url: str, dest: Path, min_bytes: int = 5_000) -> bool:
                     log(f"    ! too small ({tmp.stat().st_size} bytes)")
                     tmp.unlink(missing_ok=True)
                     return False
-                tmp.rename(dest)
+                tmp.replace(dest)
                 log(f"    ✓ saved {dest.name} ({dest.stat().st_size} bytes)")
                 return True
         except requests.RequestException as e:

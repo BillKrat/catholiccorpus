@@ -8,7 +8,6 @@ Creates .source.json sidecar files and logs word counts.
 import json
 import logging
 import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -105,7 +104,7 @@ def download_text(url, filename):
 
 def count_words(filepath):
     """
-    Count words in a file using 'wc -w'.
+    Count whitespace-separated words in a file (same result as 'wc -w' for UTF-8 text).
     Returns word count as integer, or None if file doesn't exist.
     """
     if not filepath.exists():
@@ -113,19 +112,10 @@ def count_words(filepath):
         return None
 
     try:
-        result = subprocess.run(
-            ['wc', '-w', str(filepath)],
-            capture_output=True,
-            text=True,
-            timeout=10
-        )
-        if result.returncode == 0:
-            word_count = int(result.stdout.split()[0])
-            logger.info(f"Word count for {filepath.name}: {word_count:,}")
-            return word_count
-        else:
-            logger.error(f"wc command failed for {filepath.name}")
-            return None
+        text = filepath.read_text(encoding='utf-8', errors='replace')
+        word_count = len(text.split())
+        logger.info(f"Word count for {filepath.name}: {word_count:,}")
+        return word_count
     except Exception as e:
         logger.error(f"Error counting words in {filepath.name}: {str(e)}")
         return None

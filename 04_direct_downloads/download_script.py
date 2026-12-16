@@ -24,7 +24,9 @@ Sources chosen:
 """
 from __future__ import annotations
 import json
+import os
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -97,9 +99,22 @@ def http_download(url: str, dest: Path, min_bytes: int, markers: list[str]) -> b
     return ok
 
 
+def _clear_readonly(func, path, _exc):
+    """rmtree error handler: git marks object files read-only, which Windows refuses to delete."""
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def remove_tree(target: Path) -> None:
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(target, onexc=_clear_readonly)
+    else:
+        shutil.rmtree(target, onerror=_clear_readonly)
+
+
 def git_clone(url: str, target: Path) -> bool:
     if target.exists():
-        shutil.rmtree(target, ignore_errors=True)
+        remove_tree(target)
     log(f"  → git clone {url}")
     try:
         subprocess.run(
@@ -110,7 +125,7 @@ def git_clone(url: str, target: Path) -> bool:
     except subprocess.CalledProcessError as e:
         log(f"  ✗ clone failed: {e.stderr.strip()[:200]}")
         if target.exists():
-            shutil.rmtree(target, ignore_errors=True)
+            remove_tree(target)
         return False
 
 
