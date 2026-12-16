@@ -33,21 +33,21 @@ For each content file (PDF, EPUB, HTML, XML, TXT), `extract_text.py` produces a 
 ## Usage
 
 ```bash
-# Install dependencies
+# Install dependencies (from the repository root: pip install -r requirements.txt)
 pip install pdfplumber lxml beautifulsoup4 ebooklib
 
-# Extract everything (use caffeinate on macOS for long runs)
+# Extract everything (use caffeinate on macOS for long runs; on Windows set PYTHONUTF8=1)
 cd text_extraction
-caffeinate -i python3 extract_text.py
+caffeinate -i python extract_text.py
 
 # Extract a single task
-python3 extract_text.py --task 05_ccel
+python extract_text.py --task 05_ccel
 
 # Resume after interruption
-python3 extract_text.py --resume
+python extract_text.py --resume
 
 # Preview what would be extracted
-python3 extract_text.py --dry-run
+python extract_text.py --dry-run
 ```
 
 ## Output structure

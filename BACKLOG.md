@@ -25,14 +25,14 @@ Deferred work, ordered by when it should be picked up. Add new items at the top 
 - **Command:**
   ```bash
   cd 02_corpus_corporum
-  python3 download_script.py --collection 38 --resume
+  python download_script.py --collection 38 --resume
   ```
 - **Scope:** 5,277 texts, ~85.5M words. Produces TEI XML + POS-tagged XML where available.
 - **Expected runtime:** ~10–11 hours at default rate limiting (1.5s between nav requests, 2s between downloads). Discovery phase alone is ~2.8h because PL has 1,528 authors and 5,204 works.
 - **Disk:** ~2–5 GB estimated.
 - **How to speed up (if needed):** `--delay 0.8` roughly halves total time to ~6h. Default is the polite setting for a university research server — only reduce if there's a real deadline.
 - **Resume:** State saved every 10 texts to `.download_state.json`. Safe to Ctrl-C and restart with `--resume`.
-- **Run it in:** `nohup`, `screen`, or `tmux` so laptop sleep doesn't kill it.
+- **Run it in:** `nohup`, `screen`, or `tmux` (macOS/Linux) or a detached `Start-Process` (Windows) so laptop sleep doesn't kill it.
 - **Validation before kicking off:** run `--collection 17098` (Libri sacri, 7 texts, ~1 min) first to confirm the download endpoint is healthy end-to-end.
 - **Status:** Script fixed and verified via dry-run on 2026-04-15. Ready to execute. Deferred — do last.
 

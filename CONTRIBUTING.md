@@ -41,7 +41,7 @@ If you have a higher-quality version of a text already in the corpus (for exampl
 1. Fork the repository.
 2. Create a branch named `fix/description` or `add/description`.
 3. Make your changes. Ensure every new content file has a `_source.json` sidecar.
-4. Run `python3 build_manifest.py` to update the manifest.
+4. Run `python build_manifest.py` to update the manifest.
 5. Submit a pull request against `main`.
 
 Pull requests are reviewed for: provenance accuracy, license compliance, and metadata completeness. We do not review theological content for doctrinal correctness (that is not the purpose of this project).

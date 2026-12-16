@@ -6,7 +6,7 @@ Produces stats/composition.md with: file count, byte size, token count (if avail
 primary language(s), file formats present, and proportion of text-extractable content.
 
 Usage:
-    python3 stats/composition.py
+    python stats/composition.py
 
 Reads from master_manifest.json and (optionally) stats/token_counts.json.
 """

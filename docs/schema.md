@@ -94,14 +94,14 @@ To validate your sidecars against this schema:
 
 ```bash
 pip install jsonschema
-python3 -c "
+python -c "
 import json, jsonschema, glob
-schema = json.load(open('docs/schema.json'))
+schema = json.load(open('docs/schema.json', encoding='utf-8'))
 files = glob.glob('**/_source.json', recursive=True)
 errors = 0
 for f in files:
     try:
-        jsonschema.validate(json.load(open(f)), schema)
+        jsonschema.validate(json.load(open(f, encoding='utf-8')), schema)
     except jsonschema.ValidationError as e:
         print(f'{f}: {e.message}')
         errors += 1

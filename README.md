@@ -67,8 +67,10 @@ To run it yourself:
 ```bash
 cd text_extraction
 pip install pdfplumber lxml beautifulsoup4 ebooklib
-caffeinate -i python3 extract_text.py
+caffeinate -i python extract_text.py
 ```
+
+On Windows, use the same commands without `caffeinate`, and set `PYTHONUTF8=1` first (`$env:PYTHONUTF8 = '1'` in PowerShell) so redirected output and any text file the scripts write are read and written as UTF-8.
 
 ## Provenance
 
@@ -94,8 +96,15 @@ Scripts skip already-downloaded files and resume cleanly after interruption.
 To re-download the entire corpus:
 
 ```bash
-pip install requests lxml
-bash run_all.sh
+pip install -r requirements.txt
+bash run_all.sh                      # macOS/Linux; PYTHON=/path/to/python bash run_all.sh to pick an interpreter
+```
+
+On Windows (PowerShell), use the counterpart script; `-DryRun` lists the tasks without downloading:
+
+```powershell
+python -m pip install -r requirements.txt
+.\run_all.ps1 -Python C:\path\to\python.exe   # or set CORPUS_PYTHON; add -DryRun to preview
 ```
 
 Task 02 (Corpus Corporum) is the longest — expect 12–24 hours for the full Patrologia Latina.
@@ -165,8 +174,8 @@ See [LIMITATIONS.md](LIMITATIONS.md) for the full discussion of scope, biases, a
 
 ## Requirements
 
-- Python 3.8+
-- `requests` and `lxml` (`pip install requests lxml`)
+- Python 3.8+ on macOS, Linux or Windows
+- `pip install -r requirements.txt` (the download scripts need only `requests` and `lxml`)
 - ~40 GB free disk space for the full corpus
 - Patience for archive.org rate limits
 

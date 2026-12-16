@@ -14,9 +14,9 @@ available, otherwise falls back to raw .txt and .xml files in the task folders.
 
 Usage:
     pip install tiktoken
-    python3 stats/count_tokens.py              # Full run
-    python3 stats/count_tokens.py --task 03    # Single task (prefix match)
-    python3 stats/count_tokens.py --resume     # Skip already-counted files
+    python stats/count_tokens.py              # Full run
+    python stats/count_tokens.py --task 03    # Single task (prefix match)
+    python stats/count_tokens.py --resume     # Skip already-counted files
 
 Runtime: Expect 1-3 hours for the full corpus depending on disk speed.
 """

@@ -7,7 +7,7 @@ Greek biblical texts (LXX, Byzantine Majority Text), the complete works of
 Aquinas in Latin and English, and multilingual Bible translations (eBible).
 
 Usage:
-    python3 download_script.py
+    python download_script.py
 
 Idempotent: skips repos that already exist locally. To update, run git pull
 inside each repo directory.
