@@ -101,20 +101,26 @@ def http_download(url: str, dest: Path, min_bytes: int, markers: list[str]) -> b
 
 def _clear_readonly(func, path, _exc):
     """rmtree error handler: git marks object files read-only, which Windows refuses to delete."""
-    os.chmod(path, stat.S_IWRITE)
+    os.chmod(path, os.stat(path).st_mode | stat.S_IWRITE)
     func(path)
 
 
-def remove_tree(target: Path) -> None:
-    if sys.version_info >= (3, 12):
-        shutil.rmtree(target, onexc=_clear_readonly)
-    else:
-        shutil.rmtree(target, onerror=_clear_readonly)
+def remove_tree(target: Path) -> bool:
+    """Remove a folder. A failure (a locked file, say) is logged and returned, not raised."""
+    try:
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(target, onexc=_clear_readonly)
+        else:
+            shutil.rmtree(target, onerror=_clear_readonly)
+        return True
+    except OSError as e:
+        log(f"  ✗ could not remove {target}: {type(e).__name__}: {e}")
+        return False
 
 
 def git_clone(url: str, target: Path) -> bool:
-    if target.exists():
-        remove_tree(target)
+    if target.exists() and not remove_tree(target):
+        return False
     log(f"  → git clone {url}")
     try:
         subprocess.run(
