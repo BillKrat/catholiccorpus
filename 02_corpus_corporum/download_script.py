@@ -30,6 +30,7 @@ import time
 import argparse
 import hashlib
 import logging
+import re
 from pathlib import Path
 from datetime import datetime
 
@@ -342,8 +343,11 @@ def download_text_pos_xml(session, idno, output_path):
 
 def sanitize_filename(name, max_length=80):
     """Create a safe filename from a text title."""
+    # Scraped titles can contain raw newlines and tabs; Windows cannot check such names out
+    safe = re.sub(r"\s+", " ", name)
+    safe = re.sub(r"[\x00-\x1f\x7f]", "", safe)
     # Replace problematic characters
-    safe = name.replace("/", "_").replace("\\", "_").replace(":", "_")
+    safe = safe.replace("/", "_").replace("\\", "_").replace(":", "_")
     safe = safe.replace("?", "").replace("*", "").replace('"', "")
     safe = safe.replace("<", "").replace(">", "").replace("|", "")
     safe = safe.strip(". ")
