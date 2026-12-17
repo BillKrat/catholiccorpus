@@ -6,6 +6,13 @@ set -u
 # Interpreter: PYTHON=/path/to/python bash run_all.sh (default python3)
 PYTHON="${PYTHON:-python3}"
 
+# A relative path is made absolute now, because each task runs from its own folder. A bare name
+# (python3) still resolves through PATH; symlinks are left alone so a venv's python stays itself.
+case "$PYTHON" in
+  /* | [A-Za-z]:*) ;;
+  */*) PYTHON="$PWD/$PYTHON" ;;
+esac
+
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 

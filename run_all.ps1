@@ -27,6 +27,10 @@ $tasks = @(
     '09_archive_and_misc'
 )
 
+# A path (not a bare command name) is made absolute now: each task runs from its own folder.
+if ($Python -match '[\\/]' -and (Test-Path -LiteralPath $Python)) {
+    $Python = (Resolve-Path -LiteralPath $Python).ProviderPath
+}
 if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) {
     Write-Error "Python interpreter not found: $Python. Pass -Python <path> or set CORPUS_PYTHON."
     exit 1
@@ -72,5 +76,6 @@ foreach ($dir in $tasks) {
 Write-Host ''
 Write-Host '=========================================================='
 Write-Host 'Task 6 (Catholic Encyclopedia) is ~3 hours - run it separately:'
-Write-Host "  cd 06_catholic_encyclopedia; Start-Process -NoNewWindow -RedirectStandardOutput crawl.log -RedirectStandardError crawl.err $Python download_script.py"
+$quotedPython = "'" + $Python.Replace("'", "''") + "'"
+Write-Host "  cd 06_catholic_encyclopedia; Start-Process -NoNewWindow -RedirectStandardOutput crawl.log -RedirectStandardError crawl.err -FilePath $quotedPython -ArgumentList 'download_script.py'"
 Write-Host '=========================================================='
