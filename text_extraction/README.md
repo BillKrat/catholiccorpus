@@ -38,16 +38,16 @@ pip install pdfplumber lxml beautifulsoup4 ebooklib
 
 # Extract everything (use caffeinate on macOS for long runs; on Windows set PYTHONUTF8=1)
 cd text_extraction
-caffeinate -i python extract_text.py
+caffeinate -i python3 extract_text.py
 
 # Extract a single task
-python extract_text.py --task 05_ccel
+python3 extract_text.py --task 05_ccel
 
 # Resume after interruption
-python extract_text.py --resume
+python3 extract_text.py --resume
 
 # Preview what would be extracted
-python extract_text.py --dry-run
+python3 extract_text.py --dry-run
 ```
 
 ## Output structure

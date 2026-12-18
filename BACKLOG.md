@@ -25,7 +25,7 @@ Deferred work, ordered by when it should be picked up. Add new items at the top 
 - **Command:**
   ```bash
   cd 02_corpus_corporum
-  python download_script.py --collection 38 --resume
+  python3 download_script.py --collection 38 --resume
   ```
 - **Scope:** 5,277 texts, ~85.5M words. Produces TEI XML + POS-tagged XML where available.
 - **Expected runtime:** ~10–11 hours at default rate limiting (1.5s between nav requests, 2s between downloads). Discovery phase alone is ~2.8h because PL has 1,528 authors and 5,204 works.

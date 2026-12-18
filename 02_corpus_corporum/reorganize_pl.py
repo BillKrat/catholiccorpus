@@ -7,8 +7,8 @@ This script reorganizes them into subfolders by first letter (A/, B/, C/, etc.) 
 related files together (.xml, .pos.xml, .source.json triples stay in the same subfolder).
 
 Usage:
-    python reorganize_pl.py              # Reorganize in place
-    python reorganize_pl.py --dry-run    # Show what would happen
+    python3 reorganize_pl.py              # Reorganize in place
+    python3 reorganize_pl.py --dry-run    # Show what would happen
 
 This is idempotent: files already in subfolders are left alone.
 """
@@ -69,7 +69,7 @@ def main():
         print(f"  {folder}/: {count} files")
 
     if not dry_run:
-        print("\nDone. Run 'python build_manifest.py' from the corpus root to update the manifest.")
+        print("\nDone. Run 'python3 build_manifest.py' from the corpus root to update the manifest.")
 
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@ To run it yourself:
 ```bash
 cd text_extraction
 pip install pdfplumber lxml beautifulsoup4 ebooklib
-caffeinate -i python extract_text.py
+caffeinate -i python3 extract_text.py
 ```
 
 On Windows, use the same commands without `caffeinate`, and set `PYTHONUTF8=1` first (`$env:PYTHONUTF8 = '1'` in PowerShell) so redirected output and any text file the scripts write are read and written as UTF-8.
@@ -106,6 +106,8 @@ On Windows (PowerShell), use the counterpart script; `-DryRun` lists the tasks w
 python -m pip install -r requirements.txt
 .\run_all.ps1 -Python C:\path\to\python.exe   # or set CORPUS_PYTHON; add -DryRun to preview
 ```
+
+The rest of this README and the scripts' usage text write the interpreter as `python3`. On Windows it is normally `python` (or `py -3`), so read `python3` as that; `run_all.ps1` already uses `python` by default.
 
 Task 02 (Corpus Corporum) is the longest — expect 12–24 hours for the full Patrologia Latina.
 

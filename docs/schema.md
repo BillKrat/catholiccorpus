@@ -94,7 +94,7 @@ To validate your sidecars against this schema:
 
 ```bash
 pip install jsonschema
-python -c "
+python3 -c "
 import json, jsonschema, glob
 schema = json.load(open('docs/schema.json', encoding='utf-8'))
 files = glob.glob('**/_source.json', recursive=True)

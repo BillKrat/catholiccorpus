@@ -28,9 +28,9 @@ Estimated total size: ~21 GB.
 
 Usage
 -----
-  python download_script.py                 # all 161 volumes
-  python download_script.py 1 20            # volumes 1..20
-  python download_script.py 5               # volumes 1..5
+  python3 download_script.py                 # all 161 volumes
+  python3 download_script.py 1 20            # volumes 1..20
+  python3 download_script.py 5               # volumes 1..5
 """
 from __future__ import annotations
 

@@ -29,7 +29,7 @@ A `.gitignore` in this folder excludes downloads from any public commit.
 
 ## Usage
 
-    python download_script.py
+    python3 download_script.py
 
 The script will print the redistribution notice and then **pause to ask
 you to confirm** that you understand the copyright situation and intend
@@ -39,10 +39,10 @@ verbatim — anything else aborts the run and no files are downloaded.
 For unattended / scripted runs (e.g., scheduled jobs where you have
 already confirmed your intent), bypass the prompt with either:
 
-    python download_script.py --i-understand
+    python3 download_script.py --i-understand
 
     # or (macOS/Linux):
-    CATHOLICCORPUS_TASK17_CONFIRMED=yes python download_script.py
+    CATHOLICCORPUS_TASK17_CONFIRMED=yes python3 download_script.py
 
     # or (Windows PowerShell):
     $env:CATHOLICCORPUS_TASK17_CONFIRMED = 'yes'; python download_script.py

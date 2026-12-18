@@ -10,10 +10,10 @@ raw source files as part of the corpus.
 Each source file produces one .txt file with the same relative path.
 
 Usage:
-    python extract_text.py                  # Process all tasks
-    python extract_text.py --task 05_ccel   # Process a single task
-    python extract_text.py --resume         # Skip files already extracted
-    python extract_text.py --dry-run        # Show what would be processed
+    python3 extract_text.py                  # Process all tasks
+    python3 extract_text.py --task 05_ccel   # Process a single task
+    python3 extract_text.py --resume         # Skip files already extracted
+    python3 extract_text.py --dry-run        # Show what would be processed
 
 Requirements:
     pip install pdfplumber lxml beautifulsoup4 ebooklib
